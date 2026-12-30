@@ -711,6 +711,122 @@ details.owner-box summary::-webkit-details-marker { display: none; }
   gap: 10px;
 }
 .hidden { display: none !important; }
+/* Free Orientation / Naver Booking Module */
+.orient-shell {
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(212,175,95,.16), transparent 55%),
+    linear-gradient(180deg, rgba(24,24,28,.98), rgba(14,14,17,.99));
+  border: 1px solid var(--line-gold);
+  padding: 24px 20px;
+  display: grid;
+  gap: 20px;
+  box-shadow: 0 18px 42px rgba(0,0,0,.35);
+}
+.orient-top { display: grid; gap: 10px; }
+.orient-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(94,217,140,.42);
+  background: rgba(94,217,140,.1);
+  color: #9bf0ba;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+.orient-top h3 {
+  font-size: clamp(22px, 4.6vw, 29px);
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.orient-top p {
+  font-size: 15px;
+  color: #d6d2ca;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+.orient-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.orient-card {
+  border-radius: 16px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--line);
+  padding: 18px 16px;
+  display: grid;
+  gap: 12px;
+}
+.orient-card-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  letter-spacing: -0.01em;
+}
+.orient-step {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.orient-num {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  background: rgba(212,175,95,.14);
+  border: 1px solid rgba(212,175,95,.36);
+  color: var(--gold-bright);
+  font-size: 13px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+.orient-step strong { display: block; font-size: 15px; color: #f6f4ef; margin-bottom: 2px; }
+.orient-step span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.orient-check { list-style: none; display: grid; gap: 10px; }
+.orient-check li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 8px;
+  align-items: start;
+  font-size: 14px;
+  color: #e6e2da;
+  line-height: 1.5;
+}
+.orient-check li::before {
+  content: "✓";
+  color: var(--gold-bright);
+  font-weight: 900;
+  margin-top: 1px;
+}
+.orient-cta {
+  border-radius: 16px;
+  background: rgba(212,175,95,.07);
+  border: 1px solid rgba(212,175,95,.34);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.orient-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.orient-price { font-size: 20px; font-weight: 900; color: #fff; }
+.orient-price small {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin-left: 6px;
+}
+.orient-cta-note { font-size: 13px; color: var(--muted); line-height: 1.5; }
+@media (min-width: 720px) {
+  .orient-shell { padding: 28px 26px; }
+  .orient-grid { grid-template-columns: 1.05fr .95fr; }
+}
 </style>
 </head>
 <body>
@@ -747,6 +863,7 @@ details.owner-box summary::-webkit-details-marker { display: none; }
     <nav class="nav-strip" aria-label="빠른 이동">
       <a class="nav-chip active" href="#goal">내 목표 추천</a>
       <a class="nav-chip" href="#membership">2027 가격표</a>
+      <a class="nav-chip" href="#orientation">무료 기구 안내</a>
       <a class="nav-chip" href="#new-machines">신규 기구</a>
       <a class="nav-chip" href="#gallery">시설 둘러보기</a>
       <a class="nav-chip" href="#location">헬스장 위치</a>
@@ -875,6 +992,70 @@ details.owner-box summary::-webkit-details-marker { display: none; }
           <img src="event-2027.jpg" alt="2027 신년 이벤트 포스터" style="aspect-ratio:auto; height:auto; object-fit:contain;">
           <div class="shot-cap">이벤트 포스터 크게 보기</div>
         </button>
+      </div>
+    </section>
+
+    <!-- Free Machine Orientation & InBody Booking -->
+    <section id="orientation">
+      <div class="sec-head">
+        <h2>기구사용법 알려드립니다</h2>
+        <span>네이버 무료 예약</span>
+      </div>
+      <div class="orient-shell">
+        <div class="orient-top">
+          <div class="orient-badge">무료 체험권 · 전체 이용가 · 네이버 예약</div>
+          <h3>기구사용법 · 인바디검사<br>무료로 도와드립니다.</h3>
+          <p>헬스장이 처음이거나 기구 세팅이 헷갈리셔도 괜찮아요. 네이버 예약으로 편한 시간만 잡아 주시면, 내 체형에 맞는 기구 사용법과 인바디 측정까지 부담 없이 1:1로 차근차근 안내해 드립니다.</p>
+        </div>
+
+        <div class="orient-grid">
+          <div class="orient-card">
+            <div class="orient-card-title">이렇게 진행돼요</div>
+            <div class="orient-step">
+              <div class="orient-num">01</div>
+              <div>
+                <strong>인바디 측정 · 체성분 체크</strong>
+                <span>현재 근육량 · 체지방 · 좌우 밸런스를 먼저 함께 살펴봐요.</span>
+              </div>
+            </div>
+            <div class="orient-step">
+              <div class="orient-num">02</div>
+              <div>
+                <strong>기구 세팅 · 사용법 직접 안내</strong>
+                <span>의자 높이, 손잡이 위치, 힘 주는 방향과 호흡까지 알기 쉽게 알려 드려요.</span>
+              </div>
+            </div>
+            <div class="orient-step">
+              <div class="orient-num">03</div>
+              <div>
+                <strong>혼자 운동할 수 있는 기본 순서 정리</strong>
+                <span>다음 방문부터 바로 따라 하실 수 있게 기본 운동 순서를 잡아 드려요.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="orient-card">
+            <div class="orient-card-title">이런 분께 특히 추천해요</div>
+            <ul class="orient-check">
+              <li>헬스장 등록이 처음이라 뭐부터 해야 할지 막막하신 분</li>
+              <li>기구마다 의자 높이 · 각도 조절이 늘 헷갈리시는 분</li>
+              <li>운동할 때 허리 · 어깨 · 무릎이 자꾸 불편하셨던 분</li>
+              <li>등록 전에 시설 분위기와 기구 상태를 먼저 편하게 보고 싶으신 분</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="orient-cta">
+          <div class="orient-meta">
+            <div class="orient-price">비용 0원 (무료) <small>리본휘트니스 용호점 체험권</small></div>
+            <span style="font-size:13px; color:var(--muted);">원하는 날짜 · 시간 직접 선택</span>
+          </div>
+          <div class="hero-actions" style="margin-top:0;">
+            <a class="btn btn-gold" href="https://m.booking.naver.com/booking/5/bizes/796054/items/4915642?area=pll&amp;lang=ko&amp;theme=place" target="_blank" rel="noopener noreferrer">네이버로 무료 기구 안내 예약하기 →</a>
+            <a class="btn btn-ghost" href="https://open.kakao.com/o/stkmfN3i" target="_blank" rel="noopener noreferrer">카톡으로 먼저 물어보기</a>
+          </div>
+          <p class="orient-cta-note">과한 영업이나 당일 결제 강요 없이, 편한 시간에 오셔서 기구사용법과 인바디만 깔끔하게 받아 가셔도 전혀 괜찮습니다.</p>
+        </div>
       </div>
     </section>
 
