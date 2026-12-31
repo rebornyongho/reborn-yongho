@@ -823,9 +823,84 @@ details.owner-box summary::-webkit-details-marker { display: none; }
   margin-left: 6px;
 }
 .orient-cta-note { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.trainer-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 720px) {
   .orient-shell { padding: 28px 26px; }
   .orient-grid { grid-template-columns: 1.05fr .95fr; }
+  .trainer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.trainer-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s ease, border-color .18s ease;
+}
+.trainer-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(215, 181, 109, .55);
+}
+.trainer-shot {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  background: #0d0d11;
+  cursor: pointer;
+  display: block;
+}
+.trainer-shot img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+.trainer-meta {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.trainer-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.trainer-name {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+.trainer-role {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+}
+.trainer-quote {
+  font-size: 13.5px;
+  color: #e4e0d8;
+  line-height: 1.45;
+}
+.trainer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.trainer-tag {
+  font-size: 12px;
+  color: var(--gold-bright);
+  background: rgba(215, 181, 109, .1);
+  border: 1px solid rgba(215, 181, 109, .26);
+  padding: 4px 9px;
+  border-radius: 999px;
 }
 </style>
 </head>
@@ -864,6 +939,7 @@ details.owner-box summary::-webkit-details-marker { display: none; }
       <a class="nav-chip active" href="#goal">내 목표 추천</a>
       <a class="nav-chip" href="#membership">2027 가격표</a>
       <a class="nav-chip" href="#orientation">무료 기구 안내</a>
+      <a class="nav-chip" href="#trainers">강사 소개</a>
       <a class="nav-chip" href="#new-machines">신규 기구</a>
       <a class="nav-chip" href="#gallery">시설 둘러보기</a>
       <a class="nav-chip" href="#location">헬스장 위치</a>
@@ -1056,6 +1132,69 @@ details.owner-box summary::-webkit-details-marker { display: none; }
           </div>
           <p class="orient-cta-note">과한 영업이나 당일 결제 강요 없이, 편한 시간에 오셔서 기구사용법과 인바디만 깔끔하게 받아 가셔도 전혀 괜찮습니다.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="trainers">
+      <div class="sec-head">
+        <h2>강사 · 트레이너 소개</h2>
+        <span>눌러서 프로필 크게 보기</span>
+      </div>
+      <div class="trainer-grid">
+        <article class="trainer-card">
+          <button class="trainer-shot" type="button" data-src="t-kang.jpg" data-cap="강길준 트레이너 · 부경대 해양스포츠과 졸업 · 전) 한마음피트니스 매니저 / PT-H 마스터 트레이너">
+            <img src="t-kang.jpg" alt="강길준 트레이너 프로필">
+          </button>
+          <div class="trainer-meta">
+            <div class="trainer-top">
+              <strong class="trainer-name">강길준</strong>
+              <span class="trainer-role">Personal Trainer</span>
+            </div>
+            <p class="trainer-quote">“STRONG BODY, BETTER LIFE.”</p>
+            <div class="trainer-tags">
+              <span class="trainer-tag">생활체육지도자 2급</span>
+              <span class="trainer-tag">크로스핏 레벨 1</span>
+              <span class="trainer-tag">TRX · SBT 코치</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="trainer-card">
+          <button class="trainer-shot" type="button" data-src="t-kim.jpg" data-cap="김도희 트레이너 · IFBB PRO TRAINER · 비키니 선수/바디프로필 · 다이어트 · 통증케어 · 체형교정">
+            <img src="t-kim.jpg" alt="김도희 트레이너 프로필">
+          </button>
+          <div class="trainer-meta">
+            <div class="trainer-top">
+              <strong class="trainer-name">김도희</strong>
+              <span class="trainer-role">Personal Trainer</span>
+            </div>
+            <p class="trainer-quote">“꿈꾸고 움직이는 만큼 라인은 바뀐다.”</p>
+            <div class="trainer-tags">
+              <span class="trainer-tag">비키니 · 바디프로필</span>
+              <span class="trainer-tag">다이어트 · 체형교정</span>
+              <span class="trainer-tag">IFBB PRO TRAINER</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="trainer-card">
+          <button class="trainer-shot" type="button" data-src="t-yang.jpg" data-cap="양문혁 트레이너 · 동명대학교 체육학과 졸업 · 통증케어 · 체형교정 전문">
+            <img src="t-yang.jpg" alt="양문혁 트레이너 프로필">
+          </button>
+          <div class="trainer-meta">
+            <div class="trainer-top">
+              <strong class="trainer-name">양문혁</strong>
+              <span class="trainer-role">Personal Trainer</span>
+            </div>
+            <p class="trainer-quote">“운동은 당연히 힘들다.”</p>
+            <div class="trainer-tags">
+              <span class="trainer-tag">통증케어 · 체형교정</span>
+              <span class="trainer-tag">스포츠마사지 1급</span>
+              <span class="trainer-tag">보디빌딩 2급</span>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
